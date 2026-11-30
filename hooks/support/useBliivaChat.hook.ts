@@ -107,10 +107,13 @@ export function useBliivaChat(userId: string | undefined, open: boolean) {
     setErrorHtml(null);
   }, []);
 
-  const showError = useCallback((message: string, html: string | null = null) => {
-    setError(message);
-    setErrorHtml(html);
-  }, []);
+  const showError = useCallback(
+    (message: string, html: string | null = null) => {
+      setError(message);
+      setErrorHtml(html);
+    },
+    [],
+  );
 
   const applyError = useCallback(
     (error: unknown, fallback: string) => {
@@ -255,7 +258,14 @@ export function useBliivaChat(userId: string | undefined, open: boolean) {
     return () => {
       cancelled = true;
     };
-  }, [applyError, clearError, hydrateThread, open, rememberConversation, userId]);
+  }, [
+    applyError,
+    clearError,
+    hydrateThread,
+    open,
+    rememberConversation,
+    userId,
+  ]);
 
   const send = useCallback(
     async (raw: string) => {
@@ -431,7 +441,15 @@ export function useBliivaChat(userId: string | undefined, open: boolean) {
         setLoading(false);
       }
     },
-    [applyError, clearError, hasThread, hydrateThread, loading, showError, userId],
+    [
+      applyError,
+      clearError,
+      hasThread,
+      hydrateThread,
+      loading,
+      showError,
+      userId,
+    ],
   );
 
   const retry = useCallback(() => {

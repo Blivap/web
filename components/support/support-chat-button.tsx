@@ -1112,10 +1112,7 @@ export function SupportChatButton() {
                 </div>
               ) : null}
               {chat.error ? (
-                <BliivaErrorBanner
-                  message={chat.error}
-                  html={chat.errorHtml}
-                />
+                <BliivaErrorBanner message={chat.error} html={chat.errorHtml} />
               ) : null}
               <form
                 onSubmit={send}
