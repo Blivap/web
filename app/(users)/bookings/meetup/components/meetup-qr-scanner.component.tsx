@@ -26,10 +26,7 @@ type MeetupQrScannerProps = {
 
 function ScannerViewfinder() {
   return (
-    <div
-      className="pointer-events-none absolute inset-0 z-10"
-      aria-hidden
-    >
+    <div className="pointer-events-none absolute inset-0 z-10" aria-hidden>
       <div className="absolute inset-0 bg-black/35" />
       <div className="absolute inset-[14%] overflow-hidden rounded-md shadow-[0_0_0_999px_rgba(0,0,0,0.35)]">
         <div className="absolute inset-x-[12%] top-[18%] h-px animate-pulse bg-primary/90 motion-reduce:animate-none" />
@@ -169,9 +166,8 @@ export function MeetupQrScanner({
     handledRef.current = false;
 
     try {
-      const { Html5Qrcode, Html5QrcodeSupportedFormats } = await import(
-        "html5-qrcode"
-      );
+      const { Html5Qrcode, Html5QrcodeSupportedFormats } =
+        await import("html5-qrcode");
       if (scannerRef.current) {
         await stopScannerRef.current({ notifyParent: false });
       }

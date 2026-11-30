@@ -144,10 +144,6 @@ export function useSocialAuth(options?: { enabled?: boolean }) {
   }, [configured]);
 
   const signIn = async (provider: SocialProvider) => {
-    if (provider === "facebook") {
-      showSnackbar("Still under construction", "info");
-      return;
-    }
     if (pending) return;
     if (!enabled) {
       showSnackbar("Accept the terms and conditions to continue", "error");

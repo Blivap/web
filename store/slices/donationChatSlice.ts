@@ -223,8 +223,7 @@ const donationChatSlice = createSlice({
         if (iRead) {
           return { ...m, readBy, seenByMe: true };
         }
-        const mine =
-          Boolean(m.senderUserId) && m.senderUserId === viewer;
+        const mine = Boolean(m.senderUserId) && m.senderUserId === viewer;
         if (!mine) return { ...m, readBy };
         return { ...m, readBy, seen: true };
       });

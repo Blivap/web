@@ -1224,9 +1224,7 @@ export function MeetupSessionView({ sessionId }: MeetupSessionViewProps) {
                           {mine ? (
                             <p
                               className="mt-0.5 flex items-center gap-0.5 text-[10px] text-text-tertiary"
-                              aria-label={
-                                message.seen ? "Seen" : "Delivered"
-                              }
+                              aria-label={message.seen ? "Seen" : "Delivered"}
                             >
                               {message.seen ? (
                                 <CheckCheck

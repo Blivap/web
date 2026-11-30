@@ -25,13 +25,8 @@ export class SupportChatError extends Error {
   /** Raw HTML gateway page when the API returned one instead of JSON. */
   htmlBody: string | null;
 
-  constructor(
-    message: string,
-    status: number,
-    htmlBody: string | null = null,
-  ) {
-    const html =
-      htmlBody ?? (looksLikeHtmlDocument(message) ? message : null);
+  constructor(message: string, status: number, htmlBody: string | null = null) {
+    const html = htmlBody ?? (looksLikeHtmlDocument(message) ? message : null);
     super(
       html
         ? friendlyHttpErrorMessage(
