@@ -27,7 +27,7 @@ const PROVIDERS: {
     provider: "facebook",
     src: "/icons/facebook.svg",
     label: "Facebook",
-    available: false,
+    available: true,
   },
 ];
 
