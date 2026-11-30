@@ -57,7 +57,9 @@ self.addEventListener("notificationclick", function (event) {
         ? "/bookings?bookingId=" + encodeURIComponent(d.bookingId)
         : "/bookings";
     } else if (type === "donor_matched") {
-      path = d.donorId ? "/donors/" + encodeURIComponent(d.donorId) : "/bookings";
+      path = d.donorId
+        ? "/donors/" + encodeURIComponent(d.donorId)
+        : "/bookings";
     } else if (
       type === "verification_approved" ||
       type === "verification_rejected"
